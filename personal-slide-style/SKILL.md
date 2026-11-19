@@ -19,7 +19,7 @@ The user's chosen workflow (2026-10-19):
 - Fonts must be web fonts: **Carlito** (metric-compatible with Calibri) for text, **Inconsolata** for mono text. Say so once.
 - Geometry in px: side margins 86, title `<h2>` pinned at top 80, 75 px; green rule pinned at top 182, 6 px high; content from about 230; footer hairline at 998 and footer text at 1010, 27 px mono.
 - Sizes: bullets 43 px, sub-bullets 37 px, tables 35–37 px, references 27 px mono, plot titles 35 px bold, tick labels 29 px.
-- Bullets: `<p>` lines starting with `■ ` (top level) and `– ` with 48 px left padding (sub-bullets), since nested lists are not allowed.
+- Bullets: `<p>` lines starting with `■ ` (top level) and `– ` with 48 px left padding (sub-bullets), since nested lists are not allowed. Wrap the takeaway bullet's text in `<b>`; it keeps the same `■ ` marker.
 - Tables: one font per table, so use Carlito with `font-variant-numeric:tabular-nums`; 4 px ink rules on the table's top and bottom; cells cannot be bold, so mark the row the text refers to with the `fill` tone (E6EAE7) and say so.
 - Plots: make them with matplotlib using the **personal-plot-style** skill (`slide` context), so the key, ticks, value labels and annotations are inside one figure. Size the figure to the slide's content area (about 9.1 × 3.4 in for a full-width plot), save PNG at 200 dpi, upload it as an artifact asset and place it with `<img src="/_blob/…" alt="…the plotted numbers…" style="width:1748px;height:…;object-fit:contain">`. Keep the plotting script and its numbers in the project repo (with the source of each number) so figures can be regenerated; the PNGs go next to the slides. Do not build charts as inline `<svg>` with text overlays: SVG text cannot use the deck fonts, so every label becomes a separate text box.
 - References, notes and the takeaway bullet stay as slide text under the image, not inside the figure.
@@ -106,13 +106,18 @@ When plots follow a flow, split the text into one note per plot and place each n
 ## Language rules
 
 - **Titles:** topic labels in sentence case, never a full-sentence claim: "Trap depth and track length". No period. Never open with "Overview of", "Introduction to", "Summary of" or "Towards".
-- **Bullets:** short fragments by default, quick to read, no period. A bullet that states a result is a full sentence with a period. If a point is complicated, split it with sub-bullets, generously. Up to 4 top-level bullets per slide, about 15 words each; sub-bullets are short and do not count toward the four.
+- **Takeaway bullet:** every slide that reports a result opens with one, as the **first top-level bullet**, in **bold ink with the usual filled square**. One sentence, no more than about 15 words, stating what the slide shows and not what it contains: "Config C halves the resolution at the cost of volume." It does **not** count toward the four support bullets below it. Slides with no finding to state (flowcharts, outlines, previous and next action items, dividers) do not get one.
+- **Bullets:** one clause, one verb, no more. Write them as sentences with a period, not as fragments that make the reader supply the verb and the relationship: "Shallow traps cover more volume but resolve energy worse.", not "Shallow traps: larger effective volume, coarser resolution". Bare fragments are allowed only for labels and enumerations with no claim in them. If a point is complicated, split it with sub-bullets, generously. Up to 4 top-level support bullets per slide, about 15 words each; sub-bullets are short and do not count toward the four.
+- **Subject first:** the subject and its verb land in the first four words of a bullet. Push conditions, caveats and method details to the end of the sentence or into a sub-bullet.
+- **No noun stacks:** three or more nouns in a row means one of them wants to be a verb. "CRES track reconstruction efficiency study" becomes "how well tracks are reconstructed". Avoid nominalizations too (abstract nouns made from verbs): "an optimization of the coil geometry was performed" becomes "the coil geometry is optimized".
+- **Jargon density:** at most one term per bullet that the audience may not know, however correctly it is defined. A bullet carrying three acronyms is unreadable even when every one of them was spelled out earlier. Spread the unfamiliar terms across bullets or across slides.
 - **Bullet markers:** filled squares for top-level, en dashes for sub-bullets.
 - **Voice:** impersonal, present tense: "The classifier rejects noise tracks."
 - **Casing:** sentence case everywhere, including table headers and chart titles.
 - **Numbers:** unit once in the table header; uncertainty with every measured value (`1.12 ± 0.06 eV`); same decimals down a column; scientific notation for very small or large values (`2 × 10⁻³`). Join value, ±, and unit with non-breaking spaces (` `) so they never split across lines.
 - **Abbreviations:** spell out on first use, then abbreviate. If the audience is mixed, also define field terms.
 - **Avoid:** hedges and empty intensifiers (somewhat, quite, very, significantly without a number); marketing words (leverage, unlock, robust or cutting-edge as filler); em-dash asides, "not X but Y" framing, colon-then-reveal sentences, rhetorical-question titles.
+- **Read it aloud.** Any bullet that makes you run out of breath or stumble is a run-on; cut it into two or push half of it into a sub-bullet. This catches more than the rules above do.
 
 ## Known pptxgenjs and renderer issues
 
@@ -124,7 +129,7 @@ When plots follow a flow, split the text into one note per plot and place each n
 
 ## QA checklist
 
-Render every slide and check: title and rule at the same position on every content slide; no overflow in mono columns; no value, ±, or unit split across lines; references sit under their figure and not in the footer; every measured value has an uncertainty; plot labels readable; no text box or shape sits on top of a plot (key, labels and annotations are part of the chart); key does not cover data; flowchart labels fit their boxes; footer has name and date left, number right; no leftover placeholder text unless the user was told it is a placeholder.
+Render every slide and check: title and rule at the same position on every content slide; every slide reporting a result opens with a bold takeaway bullet, and no other slide has one; no overflow in mono columns; no value, ±, or unit split across lines; references sit under their figure and not in the footer; every measured value has an uncertainty; plot labels readable; no text box or shape sits on top of a plot (key, labels and annotations are part of the chart); key does not cover data; flowchart labels fit their boxes; footer has name and date left, number right; no leftover placeholder text unless the user was told it is a placeholder.
 
 ## Running in Claude Code or on a local machine
 
@@ -192,11 +197,12 @@ const txt = (slide, text, o) => slide.addText(text, Object.assign({ isTextBox: t
 const ref = (slide, lines, x, y, w) =>
   txt(slide, lines.map((t, i) => ({ text: t, options: { breakLine: i < lines.length - 1 } })), { x, y, w, h: 0.17 * lines.length + 0.05, fontFace: F.mono, fontSize: 10, color: T.muted, valign: "top" });
 
-// bullets: [{t, sub:[...]}]; sentences carry a period, fragments do not
+// bullets: [{t, sub:[...], takeaway:true}]; bullets are sentences with a period.
+// The first bullet of a result slide is the takeaway: pass takeaway:true to bold it.
 function bullets(slide, items, o) {
   const runs = [];
   items.forEach((it, i) => {
-    runs.push({ text: it.t, options: { bullet: { characterCode: "25A0", indent: 18 }, fontSize: 16, paraSpaceAfter: it.sub ? 3 : 9, breakLine: true } });
+    runs.push({ text: it.t, options: { bullet: { characterCode: "25A0", indent: 18 }, fontSize: 16, bold: !!it.takeaway, paraSpaceAfter: it.sub ? 3 : 9, breakLine: true } });
     (it.sub || []).forEach((s, j) => {
       const last = i === items.length - 1 && j === it.sub.length - 1;
       runs.push({ text: s, options: { bullet: { characterCode: "2013", indent: 16 }, indentLevel: 1, fontSize: 14, paraSpaceAfter: j === it.sub.length - 1 ? 9 : 3, breakLine: !last } });
@@ -232,9 +238,9 @@ function bullets(slide, items, o) {
   const s = pres.addSlide({ masterName: "CONTENT" });
   s.addText("Trap depth and track length", { placeholder: "title" });
   bullets(s, [
+    { t: "Config C resolves best, at 1.12\u00a0±\u00a00.06\u00a0eV.", takeaway: true },
     { t: "Deeper traps hold electrons longer.", sub: ["More frequency steps per track", "Longer fit baseline"] },
-    { t: "Config C gives the best resolution, 1.12\u00a0±\u00a00.06\u00a0eV." },
-    { t: "Shallow traps: larger effective volume, coarser resolution" },
+    { t: "Shallow traps cover more volume but resolve energy worse." },
   ], { x: PX, y: 1.2, w: 3.9, h: 3.8 });
 
   const ink = { type: "solid", pt: 1.5, color: T.ink };
