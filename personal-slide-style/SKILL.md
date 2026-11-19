@@ -101,7 +101,7 @@ Single horizontal row of up to five or six steps, boxes in `fill` with no outlin
 
 ## Plot slides with several plots
 
-When plots follow a flow, split the text into one note per plot and place each note beside the plot it explains, vertically centered on that plot, so the reader's eye associates each text with its figure. Use a single text column only when the plots share one message. Free-form text box placement is fine.
+When plots follow a flow, split the text into one note per plot and place each note beside the plot it explains, vertically centered on that plot, so the reader's eye associates each text with its figure. Use a single text column only when the plots share one message. Free-form text box placement is fine. The takeaway bullet goes with the plot that carries the finding, as the first bullet of that note, not repeated beside every plot.
 
 ## Language rules
 
@@ -305,7 +305,7 @@ function bullets(slide, items, o) {
   const rowY = [1.1, 3.0], figH = 1.72;
 
   bullets(s, [{ t: "Each scatter steps the track frequency.", sub: ["Step size gives the energy lost", "Fitted slope gives the onset frequency"] }], { x: PX, y: rowY[0], w: 2.6, h: figH, valign: "middle" });
-  bullets(s, [{ t: "Residuals are Gaussian, σ\u00a0=\u00a01.12\u00a0±\u00a00.06\u00a0eV.", sub: ["Keeps the likelihood simple"] }], { x: PX, y: rowY[1], w: 2.6, h: figH, valign: "middle" });
+  bullets(s, [{ t: "Residuals are Gaussian, σ\u00a0=\u00a01.12\u00a0±\u00a00.06\u00a0eV.", takeaway: true, sub: ["Keeps the likelihood simple"] }], { x: PX, y: rowY[1], w: 2.6, h: figH, valign: "middle" });
 
   // plot A: stepped data and linear fit (scatter)
   const pts = [[0, 1], [0.35, 1], [0.35, 4.5], [0.62, 4.5], [0.62, 8], [0.95, 8], [0.95, 11.5], [1.3, 11.5], [1.3, 16], [1.7, 16], [1.7, 18.5], [2.0, 18.5]];
