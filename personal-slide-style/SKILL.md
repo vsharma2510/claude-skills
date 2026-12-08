@@ -14,6 +14,7 @@ The user's chosen workflow (2026-10-19):
 1. **Draft and revise in a Slides artifact.** When the Artifact tool offers the Slides type, build the deck there (quickstart `intent: "slides"`, then fill it). Every addition and change the user asks for is made in that artifact and republished to the same link; the user reviews it there and may also edit slides in the browser. Before changing a slide the user may have edited, work from the artifact's current version, never overwrite their edits.
 2. **Polish in PowerPoint.** Once the content is settled, the user downloads the .pptx from the artifact and fine-tunes it in PowerPoint. From then on the PowerPoint file is the master: PowerPoint edits do not flow back. If the user asks for content changes after downloading, remind them that a fresh download loses their PowerPoint tweaks.
 3. Keep one master at a time. Do not also maintain a local pptxgenjs build of the same deck.
+4. **Drill the user.** Once the deck is prepared, quiz the user on it before the talk, as in "Drill after the deck is prepared" below. This applies whichever way the deck was built.
 
 **Applying this style in the artifact format** (a restricted HTML subset on a 1920 × 1080 px canvas; 1 in = 192 px, 1 pt ≈ 2.67 px):
 - Fonts must be web fonts: **Carlito** (metric-compatible with Calibri) for text, **Inconsolata** for mono text. Say so once.
@@ -130,6 +131,22 @@ When plots follow a flow, split the text into one note per plot and place each n
 ## QA checklist
 
 Render every slide and check: title and rule at the same position on every content slide; every slide reporting a result opens with a bold takeaway bullet, and no other slide has one; no overflow in mono columns; no value, ±, or unit split across lines; references sit under their figure and not in the footer; every measured value has an uncertainty; plot labels readable; no text box or shape sits on top of a plot (key, labels and annotations are part of the chart); each block of text is one text box (bullets and their sub-bullets in one list), not one box per line; key does not cover data; flowchart labels fit their boxes; footer has name and date left, number right; no leftover placeholder text unless the user was told it is a placeholder.
+
+## Drill after the deck is prepared
+
+Once the deck is built and its link handed over, drill the user on it so they can present and defend it. Offer the drill in the hand-over message and start when they say go; if they say later, offer it again the next time they work on the deck. After a major revision, offer a short drill on the changed slides.
+
+- **One question at a time.** Wait for the answer before asking the next. Go through the deck in order, main slides first, then backup.
+- **Ask what the audience would ask.** For each content slide:
+  - What the plot shows and how it is made: the axes, what each point, curve or band is, how the error bars are computed and why they look the way they do.
+  - What the headline number means, and its uncertainty.
+  - What the slide does not show: its caveats, such as one seed, a different data set or a different estimator.
+  - The skeptic's question: is the comparison fair, and would the result hold up another way?
+  - How the slide supports the talk's message.
+- **Ask for definitions** of the metrics, estimators and abbreviations on the slides, as a non-expert in the room would.
+- **Mix recall with reasoning:** both "what G does the S4D reach?" and "why does vibes lose G below 0.5 Hz?". Probe understanding, not trivia.
+- **After each answer,** say what was right, then correct what was wrong or missing in two or three sentences. Give the number and where it comes from: the slide, its speaker notes, or the file behind it. Never invent a number or a reason. If the sources do not answer the question, say so and list it as an open question.
+- **End with a short summary:** what was answered well, the weak spots, and the open questions. Offer to put answers for the weak spots in the speaker notes or on a backup slide, within the slide limit.
 
 ## Running in Claude Code or on a local machine
 
